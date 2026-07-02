@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corsi d'Acqua - Mappa Lineare</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #e8f5e8 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1565c0;
+            text-align: center;
+            border-bottom: 4px solid #42a5f5;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            font-size: 2.2em;
+        }
+        .sezione {
+            margin: 40px 0;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 6px solid #42a5f5;
+        }
+        .caratteristiche { background-color: #e3f2fd; }
+        .idrogeologia { background-color: #e8f5e8; }
+        .trasporto { background-color: #fff3e0; }
+        .deposito { background-color: #f3e5f5; }
+        .sintesi { background-color: #e0f2f1; }
+        
+        h2 {
+            color: #1565c0;
+            margin-top: 0;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .numero-sezione {
+            background: #42a5f5;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .concetto-chiave {
+            background-color: #ffffff;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #42a5f5;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .causa-effetto {
+            background-color: #fff8e1;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #ff9800;
+            border-right: 4px solid #ff9800;
+        }
+        .territorio-locale {
+            background-color: #e1f5fe;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #03a9f4;
+        }
+        .pro-contro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .pro {
+            background-color: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+        .contro {
+            background-color: #ffebee;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f44336;
+        }
+        .parola-chiave {
+            background-color: #e3f2fd;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #1565c0;
+            border: 1px solid #42a5f5;
+        }
+        .freccia-processo {
+            text-align: center;
+            font-size: 2em;
+            margin: 30px 0;
+            color: #42a5f5;
+            font-weight: bold;
+        }
+        .collegamento-logico {
+            background: linear-gradient(45deg, #42a5f5, #90caf9);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .focus-territoriale {
+            background: linear-gradient(45deg, #ff9800, #ffc107);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .schema-fattori {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .fattore {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #dee2e6;
+        }
+        .fattore-primario {
+            border-color: #42a5f5;
+            background: #e3f2fd;
+        }
+        .fattore-secondario {
+            border-color: #4caf50;
+            background: #e8f5e8;
+        }
+        .riflessione-critica {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border: 2px dashed #6c757d;
+        }
+        .domanda-riflessione {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #ffc107;
+            font-style: italic;
+        }
+        .risposta-esempio {
+            background-color: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #4caf50;
+        }
+        .profilo-fiume {
+            background: #ffffff;
+            border: 2px solid #42a5f5;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 20px;
+            align-items: center;
+        }
+        .tratto {
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 4px solid #42a5f5;
+            font-weight: bold;
+        }
+        .tratto-superiore { background: #e8eaf6; color: #333; }
+        .tratto-medio { background: #e3f2fd; color: #333; }
+        .tratto-inferiore { background: #e0f2f1; color: #333; }
+        .meandri-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .meandro {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #ff9800;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌊 I CORSI D'ACQUA - Caratteristiche e Processi Idrogeologici 🌊</h1>
+        
+        <div class="sezione caratteristiche">
+            <h2><span class="numero-sezione">1</span>CARATTERISTICHE DEI CORSI D'ACQUA 📏</h2>
+            
+            <div class="concetto-chiave">
+                <strong>🎯 FATTORI DETERMINANTI:</strong><br>
+                Le caratteristiche di un corso d'acqua dipendono da <span class="parola-chiave">PENDENZA</span>, <span class="parola-chiave">VELOCITÀ</span>, <span class="parola-chiave">FORMA DELL'ALVEO</span> e <span class="parola-chiave">PORTATA</span>
+            </div>
+
+            <div class="profilo-fiume">
+                <div>
+                    <h4>📐 PROFILO LONGITUDINALE:</h4>
+                    <div class="tratto tratto-superiore">CORSO SUPERIORE<br>Pendenza massima</div>
+                    <div class="tratto tratto-medio">CORSO MEDIO<br>Pendenza media</div>
+                    <div class="tratto tratto-inferiore">CORSO INFERIORE<br>Pendenza minima</div>
+                </div>
+                <div>
+                    <div class="causa-effetto">
+                        <strong>🔗 RELAZIONE PENDENZA-CARATTERISTICHE:</strong><br>
+                        <span class="parola-chiave">PENDENZA ELEVATA</span> → <span class="parola-chiave">VELOCITÀ ALTA</span> → <span class="parola-chiave">ALVEO STRETTO</span> → <span class="parola-chiave">EROSIONE INTENSA</span><br>
+                        <span class="parola-chiave">PENDENZA BASSA</span> → <span class="parola-chiave">VELOCITÀ RIDOTTA</span> → <span class="parola-chiave">ALVEO LARGO</span> → <span class="parola-chiave">DEPOSIZIONE</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="territorio-locale">
+                <strong>💧 VELOCITÀ DELL'ACQUA:</strong><br>
+                • <span class="parola-chiave">CENTRO ALVEO:</span> Velocità massima (meno attrito)<br>
+                • <span class="parola-chiave">SPONDE E FONDO:</span> Velocità minore (maggiore attrito)<br>
+                • <span class="parola-chiave">ALVEO ARROTONDATO:</span> Migliore efficienza idraulica<br>
+                • <span class="parola-chiave">ALVEO STRETTO:</span> Velocità concentrata, più erosiva
+            </div>
+
+            <div class="collegamento-logico">
+                🎯 PRINCIPIO IDRAULICO: La forma dell'alveo è il risultato dell'equilibrio tra erosione e deposizione!
+            </div>
+
+            <div class="schema-fattori">
+                <div class="fattore fattore-primario">
+                    <strong>📈 PENDENZA</strong><br>
+                    Determina energia<br>
+                    del corso d'acqua
+                </div>
+                <div class="fattore fattore-primario">
+                    <strong>🌊 VELOCITÀ</strong><br>
+                    Dipende da pendenza<br>
+                    e forma alveo
+                </div>
+                <div class="fattore fattore-secondario">
+                    <strong>📏 FORMA ALVEO</strong><br>
+                    Larghezza e profondità<br>
+                    in equilibrio dinamico
+                </div>
+                <div class="fattore fattore-secondario">
+                    <strong>💧 PORTATA</strong><br>
+                    Volume acqua per secondo<br>
+                    varia nel tempo
+                </div>
+            </div>
+
+            <div class="riflessione-critica">
+                <h4>🤔 RIFLESSIONE CRITICA:</h4>
+                <div class="domanda-riflessione">
+                    💭 <strong>Domanda:</strong> Perché i fiumi montani hanno alvei stretti e rocciosi mentre quelli di pianura sono larghi e sabbiosi?
+                </div>
+                <div class="risposta-esempio">
+                    <strong>💡 ESEMPIO DI RISPOSTA:</strong><br>
+                    <span class="parola-chiave">ADATTAMENTO ALLA PENDENZA</span>:<br>
+                    • <strong>Fiumi montani:</strong> pendenza elevata → alta velocità → forte capacità erosiva → scavano roccia → alveo stretto e profondo<br>
+                    • <strong>Fiumi di pianura:</strong> pendenza ridotta → bassa velocità → poca energia → deposizione sedimenti → alveo largo e poco profondo<br>
+                    • <strong>Equilibrio dinamico:</strong> ogni fiume modella il proprio alveo secondo l'energia disponibile<br>
+                    • <strong>Materiali disponibili:</strong> roccia in montagna, sedimenti in pianura<br>
+                    <em>La FORMA segue la FUNZIONE secondo le leggi della fisica!</em>
+                </div>
+            </div>
+        </div>
+
+        <div class="freccia-processo">⬇️</div>
+
+        <div class="sezione idrogeologia">
+            <h2><span class="numero-sezione">2</span>REGIME IDROLOGICO E PORTATA 📊</h2>
+            
+            <div class="concetto-chiave">
+                <strong>🌧️ REGIME DEL CORSO D'ACQUA:</strong><br>
+                Il <span class="parola-chiave">REGIME</span> indica le variazioni di portata nel corso dell'anno, legato alle precipitazioni e al clima
+            </div>
+
+            <div class="schema-fattori">
+                <div class="fattore fattore-primario">
+                    <strong>🌧️ REGIME REGOLARE</strong><br>
+                    Portata costante<br>
+                    tutto l'anno
+                </div>
+                <div class="fattore fattore-secondario">
+                    <strong>⛈️ REGIME TORRENTIZIO</strong><br>
+                    Grandi variazioni<br>
+                    di portata annuali
+                </div>
+            </div>
+
+            <div class="causa-effetto">
+                <strong>🔗 FATTORI DEL REGIME IDROLOGICO:</strong><br>
+                <span class="parola-chiave">PRECIPITAZIONI</span> → <span class="parola-chiave">STAGIONALITÀ</span> → <span class="parola-chiave">TIPO DI REGIME</span><br>
+                <span class="parola-chiave">PERIODO PIOVOSO</span> = <span class="parola-chiave">PORTATA DI PIENA</span><br>
+                <span class="parola-chiave">PERIODO SECCO</span> = <span class="parola-chiave">PORTATA DI MAGRA</span>
+            </div>
+
+            <div class="territorio-locale">
+                <strong>📊 MISURAZIONE DELLA PORTATA:</strong><br>
+                • <span class="parola-chiave">UNITÀ DI MISURA:</span> m³/s (metri cubi al secondo)<br>
+                • <span class="parola-chiave">VARIABILITÀ ANNUA:</span> Dipende dal clima<br>
+                • <span class="parola-chiave">PORTATA DI PIENA:</span> Massimo annuale<br>
+                • <span class="parola-chiave">PORTATA DI MAGRA:</span> Minimo annuale (alveo quasi asciutto)
+            </div>
+
+            <div class="pro-contro">
+                <div class="pro">
+                    <strong>✅ REGIME REGOLARE:</strong><br>
+                    • Portata prevedibile<br>
+                    • Ecosistemi stabili<br>
+                    • Uso agricolo costante<br>
+                    • Navigazione facilitata<br>
+                    • Gestione idrica semplice
+                </div>
+                <div class="contro">
+                    <strong>⚠️ REGIME TORRENTIZIO:</strong><br>
+                    • Portata imprevedibile<br>
+                    • Rischio di esondazioni<br>
+                    • Periodi di siccità<br>
+                    • Difficoltà di utilizzo<br>
+                    • Gestione complessa
+                </div>
+            </div>
+
+            <div class="focus-territoriale">
+                🌊 ADATTAMENTO: Gli ecosistemi e le attività umane si adattano al regime idrologico locale
+            </div>
+
+            <div class="riflessione-critica">
+                <h4>🤔 RIFLESSIONE CRITICA:</h4>
+                <div class="domanda-riflessione">
+                    💭 <strong>Domanda:</strong> Come i cambiamenti climatici stanno modificando i regimi idrologici tradizionali?
+                </div>
+                <div class="risposta-esempio">
+                    <strong>💡 ESEMPIO DI ANALISI CLIMATICA:</strong><br>
+                    <span class="parola-chiave">ALTERAZIONI IN CORSO</span>:<br>
+                    • <strong>Precipitazioni più intense:</strong> piene improvvise più frequenti<br>
+                    • <strong>Periodi siccitosi prolungati:</strong> magre più severe<br>
+                    • <strong>Stagionalità alterata:</strong> regimi tradizionali che cambiano<br>
+                    • <strong>Temperature più elevate:</strong> maggiore evaporazione<br>
+                    • <strong>Scioglimento ghiacciai:</strong> cambia regime fiumi alpini<br>
+                    <strong>CONSEGUENZE:</strong><br>
+                    • Necessità di nuove strategie di gestione idrica<br>
+                    • Adattamento ecosistemi e agricoltura<br>
+                    • Investimenti in opere di regolazione<br>
+                    <em>I regimi "storici" non sono più garanzia per il futuro!</em>
+                </div>
+            </div>
+        </div>
+
+        <div class="freccia-processo">⬇️</div>
+
+        <div class="sezione trasporto">
+            <h2><span class="numero-sezione">3</span>TRASPORTO E EROSIONE FLUVIALE 🪨</h2>
+            
+            <div class="concetto-chiave">
+                <strong>🌊 CAPACITÀ DI TRASPORTO:</strong><br>
+                I corsi d'acqua trasportano detriti per <span class="parola-chiave">GALLEGGIAMENTO</span>, in <span class="parola-chiave">SOLUZIONE</span>, in <span class="parola-chiave">SOSPENSIONE</span> o come <span class="parola-chiave">CARICO DI FONDO</span>
+            </div>
+
+            <div class="schema-fattori">
+                <div class="fattore fattore-primario">
+                    <strong>🪶 GALLEGGIAMENTO</strong><br>
+                    Detriti leggeri<br>
+                    (foglie, rami)
+                </div>
+                <div class="fattore fattore-primario">
+                    <strong>💧 SOLUZIONE</strong><br>
+                    Sali minerali<br>
+                    disciolti nell'acqua
+                </div>
+                <div class="fattore fattore-secondario">
+                    <strong>☁️ SOSPENSIONE</strong><br>
+                    Particelle fini<br>
+                    in sospensione
+                </div>
+                <div class="fattore fattore-secondario">
+                    <strong>🪨 CARICO DI FONDO</strong><br>
+                    Materiali pesanti<br>
+                    trascinati sul fondo
+                </div>
+            </div>
+
+            <div class="causa-effetto">
+                <strong>🔗 MECCANISMI DI TRASPORTO:</strong><br>
+                <span class="parola-chiave">ALTA VELOCITÀ</span> → <span class="parola-chiave">EROSIONE</span> → <span class="parola-chiave">TRASPORTO ATTIVO</span><br>
+                <span class="parola-chiave">BASSA VELOCITÀ</span> → <span class="parola-chiave">DEPOSIZIONE</span> → <span class="parola-chiave">ACCUMULO SEDIMENTI</span>
+            </div>
+
+            <div class="territorio-locale">
+                <strong>🔄 PROCESSI DI TRASPORTO:</strong><br>
+                • <span class="parola-chiave">TRASCINAMENTO:</span> Rotolamento e saltazione sul fondo<br>
+                • <span class="parola-chiave">ROTOLAMENTO:</span> Ciottoli grossi che rotolano<br>
+                • <span class="parola-chiave">SALTAZIONE:</span> Materiali che "saltano" sul fondo<br>
+                • <span class="parola-chiave">TURBOLENZA:</span> Mantiene particelle in sospensione
+            </div>
+
+            <div class="meandri-grid">
+                <div class="meandro">
+                    <strong>⚡ CORSO SUPERIORE</strong><br>
+                    Erosione intensa<br>
+                    Trasporto di materiali grossi
+                </div>
+                <div class="meandro">
+                    <strong>🌊 CORSO MEDIO</strong><br>
+                    Equilibrio erosione-deposizione<br>
+                    Trasporto misto
+                </div>
+                <div class="meandro">
+                    <strong>🏖️ CORSO INFERIORE</strong><br>
+                    Deposizione prevalente<br>
+                    Sedimenti fini
+                </div>
+            </div>
+
+            <div class="collegamento-logico">
+                🔄 REGOLA UNIVERSALE: Più alta è la velocità, più grossi sono i materiali trasportabili!
+            </div>
+
+            <div class="riflessione-critica">
+                <h4>🤔 RIFLESSIONE CRITICA:</h4>
+                <div class="domanda-riflessione">
+                    💭 <strong>Domanda:</strong> Perché i fiumi delle Alpi trasportano sassi mentre quelli di pianura trasportano solo sabbia e limo?
+                </div>
+                <div class="risposta-esempio">
+                    <strong>💡 ESEMPIO DI FISICA FLUVIALE:</strong><br>
+                    <span class="parola-chiave">ENERGIA DISPONIBILE</span>:<br>
+                    • <strong>Fiumi alpini:</strong> pendenza elevata → velocità alta → energia sufficiente per trascinare sassi e ciottoli<br>
+                    • <strong>Fiumi di pianura:</strong> pendenza ridotta → velocità bassa → energia solo per particelle fini<br>
+                    • <strong>Selezione granulometrica:</strong> i materiali grossi si fermano quando l'energia diminuisce<br>
+                    • <strong>Trasporto selettivo:</strong> ogni tratto trasporta solo quello che la sua energia permette<br>
+                    • <strong>Deposizione progressiva:</strong> prima i grossi, poi i medi, infine i fini<br>
+                    <em>È come un SETACCIO NATURALE che separa per dimensioni!</em>
+                </div>
+            </div>
+        </div>
+
+        <div class="freccia-processo">⬇️</div>
+
+        <div class="sezione deposito">
+            <h2><span class="numero-sezione">4</span>DEPOSIZIONE E FORMAZIONE DEI MEANDRI 🌀</h2>
+            
+            <div class="concetto-chiave">
+                <strong>🌀 FORMAZIONE DEI MEANDRI:</strong><br>
+                Quando la pendenza diminuisce, il fiume rallenta e forma <span class="parola-chiave">CURVE SERPENTINIFORMI</span> chiamate meandri
+            </div>
+
+            <div class="causa-effetto">
+                <strong>🔗 MECCANISMO DEI MEANDRI:</strong><br>
+                <span class="parola-chiave">PENDENZA RIDOTTA</span> → <span class="parola-chiave">VELOCITÀ DIMINUISCE</span> → <span class="parola-chiave">FORMAZIONE CURVE</span> → <span class="parola-chiave">EROSIONE SPONDA ESTERNA</span> → <span class="parola-chiave">DEPOSIZIONE SPONDA INTERNA</span>
+            </div>
+
+            <div class="territorio-locale">
+                <strong>🏞️ EVOLUZIONE DEI MEANDRI:</strong><br>
+                • <span class="parola-chiave">FASE GIOVANILE:</span> Curve leggere<br>
+                • <span class="parola-chiave">FASE MATURA:</span> Curve molto pronunciate<br>
+                • <span class="parola-chiave">TAGLIO DEL MEANDRO:</strong> Formazione di anse isolate<br>
+                • <span class="parola-chiave">LANCHE:</strong> Meandri abbandonati che diventano laghi
+            </div>
+
+            <div class="meandri-grid">
+                <div class="meandro">
+                    <strong>📐 FORMAZIONE</strong><br>
+                    Irregolarità iniziali<br>
+                    amplificano le curve
+                </div>
+                <div class="meandro">
+                    <strong>🌊 EVOLUZIONE</strong><br>
+                    Erosione esterna<br>
+                    Deposizione interna
+                </div>
+                <div class="meandro">
+                    <strong>✂️ TAGLIO</strong><br>
+                    Meandro si isola<br>
+                    Forma una lanca
+                </div>
+            </div>
+
+            <div class="focus-territoriale">
+                🔄 DINAMICA: I meandri sono sistemi dinamici in continua evoluzione nel tempo geologico
+            </div>
+
+            <div class="territorio-locale">
+                <strong>🏖️ DEPOSIZIONE FLUVIALE:</strong><br>
+                • <span class="parola-chiave">CONOIDI DI DEIEZIONE:</span> Allo sbocco delle valli alpine<br>
+                • <span class="parola-chiave">PIANURE ALLUVIONALI:</span> Vaste aree di deposizione<br>
+                • <span class="parola-chiave">DELTA:</span> Alla foce in mari/laghi<br>
+                • <span class="parola-chiave">TERRAZZI FLUVIALI:</span> Antichi livelli del fiume
+            </div>
+
+            <div class="riflessione-critica">
+                <h4>🤔 RIFLESSIONE CRITICA:</h4>
+                <div class="domanda-riflessione">
+                    💭 <strong>Domanda:</strong> Perché molti centri abitati si sono sviluppati proprio sui meandri dei fiumi?
+                </div>
+                <div class="risposta-esempio">
+                    <strong>💡 ESEMPIO DI GEOGRAFIA UMANA:</strong><br>
+                    <span class="parola-chiave">VANTAGGI STRATEGICI DEI MEANDRI</span>:<br>
+                    • <strong>Difesa naturale:</strong> l'acqua protegge su tre lati<br>
+                    • <strong>Terreni fertili:</strong> depositi alluvionali ricchi<br>
+                    • <strong>Accesso all'acqua:</strong> risorsa sempre disponibile<br>
+                    • <strong>Trasporti fluviali:</strong> comunicazione e commercio<br>
+                    • <strong>Pesca e mulini:</strong> sfruttamento economico<br>
+                    <strong>ESEMPI STORICI:</strong><br>
+                    • Molte città europee sono nate su anse fluviali<br>
+                    • Anche oggi i meandri abbandonati sono zone pregiate<br>
+                    <em>I fiumi hanno GUIDATO lo sviluppo delle civiltà!</em>
+                </div>
+            </div>
+        </div>
+
+        <div class="freccia-processo">⬇️</div>
+
+        <div class="sezione sintesi">
+            <h2><span class="numero-sezione">5</span>SINTESI E VISIONE SISTEMICA 🌍</h2>
+            
+            <div class="collegamento-logico">
+                🎯 VISIONE INTEGRATA: I corsi d'acqua sono sistemi dinamici che modellano continuamente il paesaggio!
+            </div>
+
+            <div class="causa-effetto">
+                <strong>🔄 CICLO COMPLETO:</strong><br>
+                <span class="parola-chiave">EROSIONE IN MONTAGNA</span> → <span class="parola-chiave">TRASPORTO IN VALLE</span> → <span class="parola-chiave">DEPOSIZIONE IN PIANURA</span> → <span class="parola-chiave">MODELLAMENTO PAESAGGIO</span>
+            </div>
+
+            <div class="territorio-locale">
+                <strong>🌍 IMPATTI TERRITORIALI:</strong><br>
+                • <span class="parola-chiave">GEOMORFOLOGIA:</span> Creazione valli, pianure, conoidi<br>
+                • <span class="parola-chiave">FERTILITÀ SUOLI:</span> Depositi alluvionali ricchi<br>
+                • <span class="parola-chiave">ECOSISTEMI:</span> Habitat diversificati lungo il corso<br>
+                • <span class="parola-chiave">INSEDIAMENTI UMANI:</span> Sviluppo civiltà fluviali
+            </div>
+
+            <div class="pro-contro">
+                <div class="pro">
+                    <strong>✅ SERVIZI ECOSISTEMICI:</strong><br>
+                    • Approvvigionamento idrico<br>
+                    • Fertilizzazione suoli<br>
+                    • Energia rinnovabile<br>
+                    • Trasporto naturale<br>
+                    • Biodiversità acquatica
+                </div>
+                <div class="contro">
+                    <strong>⚠️ RISCHI NATURALI:</strong><br>
+                    • Esondazioni e alluvioni<br>
+                    • Erosione delle sponde<br>
+                    • Variabilità portata<br>
+                    • Trasporto sedimenti<br>
+                    • Cambiamenti di corso
+                </div>
+            </div>
+
+            <div class="focus-territoriale">
+                💡 GESTIONE MODERNA: Equilibrio tra sfruttamento delle risorse e rispetto della dinamica naturale
+            </div>
+
+            <div class="riflessione-critica">
+                <h4>🤔 RIFLESSIONE CRITICA FINALE:</h4>
+                <div class="domanda-riflessione">
+                    💭 <strong>Domanda:</strong> Come conciliare le esigenze umane con la naturale dinamica evolutiva dei corsi d'acqua?
+                </div>
+                <div class="risposta-esempio">
+                    <strong>💡 ESEMPIO DI GESTIONE INTEGRATA:</strong><br>
+                    <span class="parola-chiave">APPROCCIO SOSTENIBILE</span>:<br>
+                    • <strong>Rispetto spazi naturali:</strong> fasce di esondazione come aree verdi<br>
+                    • <strong>Opere "morbide":</strong> casse di espansione invece di argini rigidi<br>
+                    • <strong>Rinaturalizzazione:</strong> recupero meandri artificialmente modificati<br>
+                    • <strong>Gestione integrata bacino:</strong> coordinamento a monte e valle<br>
+                    • <strong>Monitoraggio continuo:</strong> previsione e prevenzione rischi<br>
+                    • <strong>Educazione ambientale:</strong> comprensione processi naturali<br>
+                    <strong>PRINCIPIO GUIDA:</strong><br>
+                    <em>Lavorare CON i fiumi, non CONTRO i fiumi - la natura ha sempre l'ultima parola!</em>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIASSUNTO FINALE -->
+        <div style="background-color: #e9ecef; padding: 20px; border-radius: 10px; margin-top: 30px; border: 3px solid #42a5f5;">
+            <h3 style="color: #1565c0; text-align: center;">📚 SCHEMA RIASSUNTIVO CORSI D'ACQUA</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 20px;">
+                <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; text-align: center; border: 2px solid #42a5f5;">
+                    <strong>📏 CARATTERISTICHE</strong><br>
+                    Pendenza → Velocità → Forma alveo<br>
+                    Relazioni fisiche fondamentali
+                </div>
+                <div style="background: #e8f5e8; padding: 15px; border-radius: 8px; text-align: center; border: 2px solid #4caf50;">
+                    <strong>📊 REGIME IDROLOGICO</strong><br>
+                    Variazioni portata annuali<br>
+                    Regolare vs Torrentizio
+                </div>
+                <div style="background: #fff3e0; padding: 15px; border-radius: 8px; text-align: center; border: 2px solid #ff9800;">
+                    <strong>🪨 TRASPORTO</strong><br>
+                    4 modalità di trasporto<br>
+                    Energia determina capacità
+                </div>
+                <div style="background: #f3e5f5; padding: 15px; border-radius: 8px; text-align: center; border: 2px solid #9c27b0;">
+                    <strong>🌀 MEANDRI</strong><br>
+                    Erosione esterna + Deposizione interna<br>
+                    Evoluzione dinamica
+                </div>
+                <div style="background: #e0f2f1; padding: 15px; border-radius: 8px; text-align: center; border: 2px solid #4caf50;">
+                    <strong>🌍 SISTEMA</strong><br>
+                    Modellamento paesaggio<br>
+                    Servizi ecosistemici
+                </div>
+            </div>
+        </div>
+
+        <div style="background-color: #fff3cd; padding: 20px; border-radius: 10px; margin-top: 20px; border: 2px solid #ffc107;">
+            <h3 style="color: #856404; text-align: center;">🎯 PUNTI CHIAVE PER IL TEST</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                <div>
+                    <h4 style="color: #dc3545;">🔗 RELAZIONI CAUSA-EFFETTO:</h4>
+                    <ul style="margin: 0; padding-left: 20px;">
+                        <li>Pendenza → Velocità → Capacità erosiva</li>
+                        <li>Regime climatico → Portata → Utilizzo umano</li>
+                        <li>Velocità acqua → Dimensione materiali trasportati</li>
+                        <li>Rallentamento → Deposizione → Formazione meandri</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #28a745;">⚖️ CONCETTI TRASVERSALI:</h4>
+                    <ul style="margin: 0; padding-left: 20px;">
+                        <li>Equilibrio dinamico erosione-deposizione</li>
+                        <li>Adattamento forma-funzione</li>
+                        <li>Evoluzione temporale sistemi fluviali</li>
+                        <li>Impatto territoriale e antropico</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
